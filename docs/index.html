@@ -27,7 +27,7 @@ h1,h2,p{margin:0}button{font:inherit;color:inherit;cursor:pointer;min-height:48p
 #hero{background:var(--f);color:var(--on);padding:20px 0 26px;transition:background .25s}
 #hero[data-l=nsl]{--f:#c9280e;--on:#fff}#hero[data-l=bsd]{--f:#1d55b0;--on:#fff}
 h1{font-size:20px;font-weight:600;margin-bottom:14px}
-#hero .seg [aria-pressed=true]{background:var(--on);color:var(--f)}#hero[data-l=ccl] .seg [aria-pressed=true]{color:#fff}
+#hero .seg span{display:block;font-size:16px;line-height:1.35}#hero .seg [aria-pressed=true]{background:var(--on);color:var(--f)}#hero[data-l=ccl] .seg [aria-pressed=true]{color:#fff}
 #when{margin-top:26px;font-size:18px;font-weight:500}
 #time{font-size:clamp(88px,29vw,190px);line-height:.95;font-weight:700;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 #left{font-size:30px;font-weight:600;line-height:1.15;margin-top:6px}
@@ -37,7 +37,7 @@ h1{font-size:20px;font-weight:600;margin-bottom:14px}
 </style>
 <header id="hero" data-l="ccl"><div class="in">
 <h1>Bishan Depot shuttle</h1>
-<div class="seg" role="group" aria-label="Direction"><button id="toD">To depot</button><button id="toS">To Bishan station</button></div>
+<div class="seg" role="group" aria-label="Direction"><button id="toD"><span>From Bishan station</span> <span>To depot</span></button><button id="toS"><span>From depot</span> <span>To Bishan station</span></button></div>
 <p id="when">Next bus</p><div id="time">--:--</div><p id="left"></p><p id="where"></p><div id="then"></div>
 </div></header>
 <style>
