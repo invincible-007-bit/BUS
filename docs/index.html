@@ -3,7 +3,7 @@
 <title>Bishan Depot shuttle</title>
 <meta name="description" content="Shuttle bus timetable between Bishan station and Bishan Depot.">
 <meta name="robots" content="noindex">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -12,54 +12,88 @@
 <meta name="apple-mobile-web-app-title" content="BSD Shuttle">
 <style>
 @font-face{font-family:Outfit;src:url(outfit.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{color-scheme:light dark;--bg:light-dark(#fff,#161514);--ink:light-dark(#191817,#f4f1ec);--mute:light-dark(#63605b,#aaa59d);--line:light-dark(#dedbd5,#3a3835);--f:#fa9e0d;--on:#191817}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#161514);--ink:light-dark(#191817,#f4f1ec);--mute:light-dark(#63605b,#aaa59d);--line:light-dark(#e2dfd9,#353330);--soft:light-dark(#f3f1ed,#262422);--f:#fa9e0d;--on:#191817}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Outfit,system-ui,sans-serif;overflow-x:clip}
-.in{max-width:760px;margin:auto;padding:0 18px}
-h1,h2,p{margin:0}button{font:inherit;color:inherit;cursor:pointer;min-height:48px}
-:focus-visible{outline:3px solid currentColor;outline-offset:2px}
-.seg{display:grid;grid-template-columns:1fr 1fr;border:2px solid currentColor;border-radius:10px;overflow:hidden}
-.seg button{border:0;background:none;font-weight:600;padding:8px 6px;line-height:1.2}
+[data-l=nsl]{--f:#c9280e;--on:#fff}[data-l=bsd]{--f:#1d55b0;--on:#fff}
+*,*::before,*::after{box-sizing:border-box}*{min-width:0}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 Outfit,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column;-webkit-tap-highlight-color:transparent}
+h1,h2,p,ul{margin:0;padding:0}ul{list-style:none}button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+:focus-visible{outline:3px solid currentColor;outline-offset:-3px}
+main{flex:1;overflow:hidden}main>section{height:100%;overflow-y:auto;overscroll-behavior:contain}
+.in{width:100%;max-width:560px;margin:auto;padding-inline:max(18px,env(safe-area-inset-left)) max(18px,env(safe-area-inset-right))}
+.top{background:var(--f);color:var(--on);padding:calc(14px + env(safe-area-inset-top)) 0 18px;transition:background .25s}
+h1{font-size:26px;line-height:1.1;font-weight:700}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
+</style></head><body data-l="ccl">
+<main>
 <style>
-#hero{background:var(--f);color:var(--on);padding:20px 0 26px;transition:background .25s}
-#hero[data-l=nsl]{--f:#c9280e;--on:#fff}#hero[data-l=bsd]{--f:#1d55b0;--on:#fff}
-h1{font-size:20px;font-weight:600;margin-bottom:14px}
-#hero .seg span{display:block;font-size:17px;line-height:1.35}#hero .seg [aria-pressed=true]{background:var(--on);color:var(--f)}#hero[data-l=ccl] .seg [aria-pressed=true]{color:#fff}
-#when{margin-top:26px;font-size:18px;font-weight:500}
-#time{font-size:clamp(88px,29vw,190px);line-height:.95;font-weight:700;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-#left{font-size:30px;font-weight:600;line-height:1.15;margin-top:6px}
-#where{font-size:18px;margin-top:10px}
-#then{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px;border-top:2px solid currentColor;padding-top:12px}
-#then b{display:block;font-size:24px;line-height:1.2;font-variant-numeric:tabular-nums}#then span{font-size:15px;line-height:1.25;display:block}
+#trip{display:grid;grid-template-columns:1fr auto;align-items:center;background:var(--on);color:var(--bgc,#fff);border-radius:20px;padding:12px 10px 12px 18px}
+[data-l=nsl] #trip,[data-l=bsd] #trip{color:#191817}
+#trip p{position:relative;padding-left:28px;font-size:21px;font-weight:600;line-height:1.15}#trip p+p{margin-top:14px}
+#trip small{display:block;font-size:14px;font-weight:400;opacity:.8}
+#trip p::before{content:"";position:absolute;left:0;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;border:4px solid var(--f)}
+#trip p+p::before{background:var(--f)}#trip p:first-child::after{content:"";position:absolute;left:5.5px;top:calc(50% + 7px);height:calc(100% + 0px);width:3px;background:var(--f)}
+#swap{width:72px;height:76px;border-radius:14px;background:var(--f);color:var(--on);font-size:15px;font-weight:600}#swap svg{display:block;margin:0 auto 2px}#swap:active{transform:scale(.95)}
+#when{margin-top:20px;font-size:17px;font-weight:500}
+#time{font-size:clamp(84px,27vw,132px);line-height:.95;font-weight:700;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+#left{font-size:28px;font-weight:600;line-height:1.15;margin-top:4px}#where{margin-top:6px}
+#rain{background:var(--soft);border-radius:14px;padding:12px 14px;margin-top:16px;font-size:16px}
+h2{font-size:19px;font-weight:600;margin:18px 0 2px}
+#then li{display:grid;grid-template-columns:78px 1fr auto;gap:10px;align-items:center;min-height:60px;border-bottom:1px solid var(--line);padding:8px 0}
+#then b{font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}#then li:last-child{border:0}
+#then span{line-height:1.2;font-size:16px}#then small{display:block;color:var(--mute);font-size:14px}#then em{font-style:normal;color:var(--mute);font-size:16px}
 </style>
-<header id="hero" data-l="ccl"><div class="in">
-<h1>Bishan Depot shuttle</h1>
-<div class="seg" role="group" aria-label="Direction"><button id="toD"><span>From Bishan</span> <span>To depot</span></button><button id="toS"><span>From depot</span> <span>To Bishan</span></button></div>
-<p id="when">Next bus</p><div id="time">--:--</div><p id="left"></p><p id="where"></p><div id="then"></div>
-</div></header>
+<section id="p-next" aria-label="Next bus">
+<div class="top"><div class="in">
+<div id="trip"><div><p><small>From</small><span id="from">Bishan station</span></p><p><small>To</small><span id="to">Bishan Depot</span></p></div>
+<button id="swap" aria-label="Swap direction"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4v16M4 8l4-4 4 4M16 20V4M12 16l4 4 4-4"/></svg>Swap</button></div>
+<p id="when">Next bus</p><div id="time">--:--</div><p id="left"></p><p id="where"></p>
+</div></div>
+<div class="in"><p id="rain" hidden><strong>Raining?</strong> The bus waits in the shelter at the side road between the Fixed Installation Building and the Admin Building.</p>
+<h2>After that</h2><ul id="then"></ul></div>
+</section>
 <style>
-main{padding:28px 0 44px}h2{font-size:26px;line-height:1.1;margin-bottom:14px}
-main .seg{border-color:var(--ink)}main .seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
-#tt{margin-top:10px}.hr{display:grid;grid-template-columns:46px 1fr;border-bottom:1px solid var(--line);padding:10px 0}
-.hr>b{font-size:20px;color:var(--mute);padding-top:5px}.hr ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 8px}
-li{padding:6px 10px;border-radius:8px;font-size:20px;font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums}
-li small{display:block;font-size:14px;font-weight:400;color:var(--mute)}
-li.gone{color:var(--mute);font-weight:400;text-decoration:line-through}li.gone small{text-decoration:none}
-li.next{background:var(--ink);color:var(--bg)}li.next small{color:inherit}
-#notes{margin-top:24px;display:grid;gap:12px}#notes p{max-width:65ch}.src{color:var(--mute);font-size:15px}
+#p-time{display:flex;flex-direction:column}#p-time .top{flex:none}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:color-mix(in srgb,var(--on) 16%,transparent);border-radius:13px;padding:4px;margin-top:12px}
+.seg button{min-height:44px;border-radius:10px;font-weight:600;font-size:16px;line-height:1.15}.seg [aria-pressed=true]{background:var(--on);color:var(--f)}[data-l=ccl] .seg [aria-pressed=true]{color:#fff}
+#tt{flex:1;overflow-y:auto;overscroll-behavior:contain}
+.hr{display:grid;grid-template-columns:40px 1fr;border-bottom:1px solid var(--line);padding:10px 0}.hr:last-child{border:0}
+.hr>b{font-size:18px;font-weight:600;color:var(--mute);padding-top:9px}.hr ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.hr li{padding:7px 8px;border-radius:10px;font-size:20px;font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums}
+.hr small{display:block;font-size:13px;font-weight:400;color:var(--mute)}
+li.gone{color:var(--mute);font-weight:400}li.next{background:var(--f);color:var(--on)}li.next small{color:inherit}
 </style>
-<main><div class="in">
-<h2 id="th">Full timetable</h2>
-<div class="seg" role="group" aria-label="Timetable day"><button id="wd">Mon to Fri</button><button id="we">Sat, Sun and PH</button></div>
-<div id="tt"></div>
-<div id="notes">
-<p><strong>If it rains:</strong> from 09:00 to 17:05 the bus waits in the shelter at the side road between the Fixed Installation Building and the Admin Building.</p>
-<p><strong>Fridays:</strong> the 12:20 from the depot goes to the Bishan Mosque bus stop.</p>
-<p class="src">Times are copied from the printed BSD/BSH notice. This is a timetable, not live tracking. Public holidays are set up to the end of 2027.</p>
-</div></div></main>
+<section id="p-time" aria-label="Timetable" hidden>
+<div class="top"><div class="in"><h1>Timetable</h1>
+<div class="seg" role="group" aria-label="Direction"><button id="toD">From Bishan</button><button id="toS">From depot</button></div>
+<div class="seg" role="group" aria-label="Day"><button id="wd">Mon to Fri</button><button id="we">Sat, Sun, PH</button></div></div></div>
+<div id="tt"><div class="in" id="rows"></div></div>
+</section>
+<style>
+#p-info .in>div{padding:16px 0;border-bottom:1px solid var(--line)}#p-info .in>div:last-child{border:0;color:var(--mute);font-size:15px}
+#p-info h2{margin:0 0 4px}#p-info .top .in{padding-block:0}
+</style>
+<section id="p-info" aria-label="Info" hidden>
+<div class="top"><div class="in"><h1>Good to know</h1></div></div>
+<div class="in">
+<div><h2>If it rains</h2><p>From 09:00 to 17:05 the bus waits in the shelter at the side road between the Fixed Installation Building and the Admin Building.</p></div>
+<div><h2>Fridays</h2><p>The 12:20 from the depot goes to the Bishan Mosque bus stop.</p></div>
+<div><h2>Where to board</h2><p>At Bishan station, buses pick up at CCL in the day and at NSL from 22:20. From the depot, some evening buses leave from the Depot Building or the Admin Building. The app shows which one.</p></div>
+<div><h2>Printed times only</h2><p>This is a timetable, not live tracking, so it can't show delays. Public holidays are set up to the end of 2027.</p></div>
+<div>Version 3, updated 17 December 2026. Times copied from the printed BSD/BSH notice.</div>
+</div></section>
+</main>
+<style>
+nav{flex:none;border-top:1px solid var(--line);background:var(--bg);padding-bottom:env(safe-area-inset-bottom)}
+nav .in{display:grid;grid-template-columns:repeat(3,1fr)}nav button{min-height:62px;font-size:14px;font-weight:500;color:var(--mute)}
+nav svg{display:block;margin:0 auto 2px}nav [aria-current=page]{color:var(--ink);font-weight:700}nav [aria-current=page] svg{stroke-width:2.6}
+</style>
+<nav aria-label="Menu"><div class="in">
+<button id="t-next"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 12h16M7 18v3M17 18v3M8 15h.01M16 15h.01"/></svg>Next bus</button>
+<button id="t-time"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>Timetable</button>
+<button id="t-info"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>Info</button>
+</div></nav>
 <script>
 {
 // s = 22-seater, + = Depot Bldg, * = Admin Bldg then Depot Bldg, # = mosque on Fridays, n = NSL pick-up
@@ -74,27 +108,34 @@ const $=i=>document.getElementById(i),now=()=>new Date(Date.now()+288e5); // Sin
 const kind=d=>d.getUTCDay()%6==0||PH.includes(d.toISOString().slice(0,10))?"we":"wd";
 let dir="S",view=null;try{if(localStorage.bsdDir=="D")dir="D"}catch(e){}
 const place=(b,fri)=>dir=="S"?"Bishan "+(b.f.includes("n")?"NSL":"CCL"):b.f.includes("+")?"Depot Building":b.f.includes("*")?"Admin Building, then Depot Building":b.f.includes("#")&&fri?"Bishan Depot, goes to the mosque bus stop":"Bishan Depot";
-const tag=b=>dir=="S"?(b.f.includes("n")?"NSL":""):b.f.includes("+")?"Depot Bldg":b.f.includes("*")?"Admin, Depot":b.f.includes("#")?"Fri: mosque":"";
-const dur=n=>n<1?"Leaving now":n<60?`In ${n} min`:`In ${Math.floor(n/60)} h ${n%60} min`;
+const tag=b=>dir=="S"?(b.f.includes("n")?"NSL":""):b.f.includes("+")?"Depot Bldg":b.f.includes("*")?"Admin Bldg":b.f.includes("#")?"Fri: mosque":"";
+const seats=b=>(b.f.includes("s")?22:44)+"-seater";
+const short=n=>n<60?n+" min":Math.floor(n/60)+" h "+n%60+" min",dur=n=>n<1?"Leaving now":"In "+short(n);
+const put=(i,h)=>{if($(i).last!==h)$(i).innerHTML=$(i).last=h};
 function draw(){
  const n=now(),m=n.getUTCHours()*60+n.getUTCMinutes(),k=kind(n),up=[];
- for(let i=0;i<3&&up.length<4;i++){const d=new Date(+n+i*864e5);for(const b of D[kind(d)][dir])if(i||b.m>=m)up.push({...b,i,w:b.m-m+i*1440,fri:d.getUTCDay()==5})}
+ for(let i=0;i<3&&up.length<7;i++){const d=new Date(+n+i*864e5);for(const b of D[kind(d)][dir])if(i||b.m>=m)up.push({...b,i,w:b.m-m+i*1440,fri:d.getUTCDay()==5})}
  const a=up[0];
- $("hero").dataset.l=dir=="D"?"bsd":a.f.includes("n")?"nsl":"ccl";
+ document.body.dataset.l=dir=="D"?"bsd":a.f.includes("n")?"nsl":"ccl";
+ const tc=document.querySelector("meta[name=theme-color]");if(tc)tc.content=getComputedStyle(document.body).getPropertyValue("--f").trim();
+ $("from").textContent=dir=="S"?"Bishan station":"Bishan Depot";$("to").textContent=dir=="S"?"Bishan Depot":"Bishan station";
  $("when").textContent=a.i?"No more buses today. First bus tomorrow":"Next bus";
  $("time").textContent=a.t;$("left").textContent=dur(a.w);
- $("where").textContent=`Board at ${place(a,a.fri)}. ${a.f.includes("s")?22:44}-seater.`;
- $("then").innerHTML=up.slice(1,4).map(b=>`<div><b>${b.t}</b><span>${b.i>a.i?"Tomorrow, ":""}${place(b,b.fri)}</span></div>`).join("");
+ $("where").textContent=`Board at ${place(a,a.fri)}. ${seats(a)}.`;
+ $("rain").hidden=!(dir=="D"&&!a.i&&a.m>=540&&a.m<=1025);
+ put("then",up.slice(1,7).map(b=>`<li><b>${b.t}</b><span>${place(b,b.fri)}<small>${seats(b)}</small></span><em>${b.i?"Tomorrow":short(b.w)}</em></li>`).join(""));
  const v=view||k,today=v==k;let nx=!1;const H={};
  for(const b of D[v][dir]){let c="";if(today){if(b.m<m)c="gone";else if(!nx){nx=!0;c="next"}}(H[b.t.slice(0,2)]??=[]).push(`<li class="${c}">${b.t}${tag(b)?`<small>${tag(b)}</small>`:""}</li>`)}
- $("tt").innerHTML=Object.keys(H).sort().map(h=>`<div class="hr"><b>${h}</b><ul>${H[h].join("")}</ul></div>`).join("");
- $("th").textContent=dir=="S"?"From Bishan station to the depot":"From the depot to Bishan station";
+ put("rows",Object.keys(H).sort().map(h=>`<div class="hr"><b>${h}</b><ul>${H[h].join("")}</ul></div>`).join(""));
  for(const[i,o]of[["toD",dir=="S"],["toS",dir=="D"],["wd",v=="wd"],["we",v=="we"]])$(i).setAttribute("aria-pressed",o);
 }
-const go=d=>{dir=d;try{localStorage.bsdDir=d}catch(e){}draw()};
-$("toD").onclick=()=>go("S");$("toS").onclick=()=>go("D");
-$("wd").onclick=()=>{view="wd";draw()};$("we").onclick=()=>{view="we";draw()};
-draw();setInterval(draw,5e3);document.addEventListener("visibilitychange",draw);
+const find=()=>{const t=$("tt"),x=t.querySelector(".next");t.scrollTop=x?x.getBoundingClientRect().top-t.getBoundingClientRect().top+t.scrollTop-t.clientHeight/3:0};
+const tab=x=>{for(const i of["next","time","info"]){$("p-"+i).hidden=i!=x;i==x?$("t-"+i).setAttribute("aria-current","page"):$("t-"+i).removeAttribute("aria-current")}if(x=="time")find()};
+const go=d=>{dir=d;try{localStorage.bsdDir=d}catch(e){}draw();find()};
+$("swap").onclick=()=>go(dir=="S"?"D":"S");$("toD").onclick=()=>go("S");$("toS").onclick=()=>go("D");
+for(const v of["wd","we"])$(v).onclick=()=>{view=v;draw();find()};
+for(const i of["next","time","info"])$("t-"+i).onclick=()=>tab(i);
+draw();tab("next");setInterval(draw,5e3);document.addEventListener("visibilitychange",draw);
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 }
 </script></body></html>
